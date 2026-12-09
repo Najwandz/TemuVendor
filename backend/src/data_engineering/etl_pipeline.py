@@ -12,9 +12,19 @@ import pandas as pd
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW_PATH = os.path.join(BASE_DIR, "data", "raw", "raw_vendor_brochures.json")
-PROCESSED_CSV = os.path.join(BASE_DIR, "data", "processed", "vendors_clean.csv")
 SCHEMA_PATH = os.path.join(BASE_DIR, "database", "schema.sql")
-DB_PATH = os.path.join(BASE_DIR, "database", "temuvendor.db")
+
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+PROCESSED_CSV = (
+    "/tmp/vendors_clean.csv"
+    if IS_VERCEL
+    else os.path.join(BASE_DIR, "data", "processed", "vendors_clean.csv")
+)
+DB_PATH = (
+    "/tmp/temuvendor.db"
+    if IS_VERCEL
+    else os.path.join(BASE_DIR, "database", "temuvendor.db")
+)
 
 KATEGORI_MAP = {
     "katering": "Katering",
@@ -39,12 +49,10 @@ def normalisasi_harga(harga_raw) -> int:
     if isinstance(harga_raw, (int, float)):
         return int(harga_raw)
     teks = str(harga_raw).strip().lower()
-    # Format singkatan juta (misal '17 jt', '6,5jt', '4.5 jt')
     match_jt = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:jt|juta)", teks)
     if match_jt:
         angka = float(match_jt.group(1).replace(",", "."))
         return int(round(angka * 1_000_000))
-    # Format penuh (misal 'Rp 19.000.000,-')
     digits = re.sub(r"[^\d]", "", teks)
     return int(digits) if digits else 0
 
@@ -78,7 +86,7 @@ def run_etl(raw_path: str = RAW_PATH, db_path: str = DB_PATH) -> pd.DataFrame:
     for row in raw_records:
         kode = str(row["kode"]).strip().upper()
         if kode in seen_codes:
-            continue  # Deduplikasi vendor ganda dari brosur & chat
+            continue
         seen_codes.add(kode)
 
         harga = normalisasi_harga(row["harga_mentah"])
@@ -86,9 +94,15 @@ def run_etl(raw_path: str = RAW_PATH, db_path: str = DB_PATH) -> pd.DataFrame:
         if harga <= 0:
             continue
 
+        nama = str(row["nama"]).strip()
+        wa_val = re.sub(r"[^\d]", "", str(row.get("whatsapp", "")))
+        ig_val = str(row.get("instagram", "")).strip()
+        if ig_val and not ig_val.startswith("@"):
+            ig_val = "@" + ig_val
+
         cleaned.append({
             "kode_vendor": kode,
-            "nama_vendor": str(row["nama"]).strip(),
+            "nama_vendor": nama,
             "kategori": normalisasi_kategori(row["kategori"]),
             "kota": str(row["kota"]).strip().title(),
             "gaya_pernikahan": str(row["gaya"]).strip(),
@@ -100,6 +114,8 @@ def run_etl(raw_path: str = RAW_PATH, db_path: str = DB_PATH) -> pd.DataFrame:
             "terverifikasi": 1,
             "klaster_harga": "Belum Diklaster",
             "sumber_data": str(row.get("sumber", "Brosur")).strip(),
+            "whatsapp": wa_val,
+            "instagram": ig_val,
         })
 
     df = pd.DataFrame(cleaned)
@@ -118,8 +134,8 @@ def run_etl(raw_path: str = RAW_PATH, db_path: str = DB_PATH) -> pd.DataFrame:
             INSERT INTO vendors (
                 kode_vendor, nama_vendor, kategori, kota, gaya_pernikahan,
                 harga, kapasitas_maks, spesifikasi, rating, jumlah_ulasan,
-                terverifikasi, klaster_harga, sumber_data
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                terverifikasi, klaster_harga, sumber_data, whatsapp, instagram
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(kode_vendor) DO UPDATE SET
                 nama_vendor=excluded.nama_vendor,
                 kategori=excluded.kategori,
@@ -130,12 +146,15 @@ def run_etl(raw_path: str = RAW_PATH, db_path: str = DB_PATH) -> pd.DataFrame:
                 spesifikasi=excluded.spesifikasi,
                 rating=excluded.rating,
                 jumlah_ulasan=excluded.jumlah_ulasan,
-                sumber_data=excluded.sumber_data
+                sumber_data=excluded.sumber_data,
+                whatsapp=excluded.whatsapp,
+                instagram=excluded.instagram
         """, (
             r["kode_vendor"], r["nama_vendor"], r["kategori"], r["kota"],
             r["gaya_pernikahan"], int(r["harga"]), int(r["kapasitas_maks"]),
             r["spesifikasi"], float(r["rating"]), int(r["jumlah_ulasan"]),
-            int(r["terverifikasi"]), r["klaster_harga"], r["sumber_data"]
+            int(r["terverifikasi"]), r["klaster_harga"], r["sumber_data"],
+            r["whatsapp"], r["instagram"],
         ))
 
     conn.commit()
@@ -146,4 +165,3 @@ def run_etl(raw_path: str = RAW_PATH, db_path: str = DB_PATH) -> pd.DataFrame:
 if __name__ == "__main__":
     df_clean = run_etl()
     print(f"[ETL SELESAI] {len(df_clean)} vendor unik berhasil dinormalisasi & disimpan ke SQLite.")
-    print(df_clean[["kode_vendor", "nama_vendor", "kategori", "kota", "harga", "kapasitas_maks"]].head(8).to_string(index=False))

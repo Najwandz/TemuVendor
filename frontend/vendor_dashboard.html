@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Jual Vendor Pernikahan — TemuVendor</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">TV</span>
+        <div>
+          <div class="brand-title">TemuVendor</div>
+          <div class="brand-sub">Portal Mitra Vendor Pernikahan UMKM</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Simulasi Paket</a>
+        <a href="vendor_dashboard.html" class="active">Portal Jual Vendor</a>
+        <a href="mitra.html">Katalog UMKM</a>
+        <span class="free-pill">Login / Daftar</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="hero-card compact">
+      <div class="subtema-badge">PORTAL PENJUALAN VENDOR PERNIKAHAN • TANPA IURAN BULANAN</div>
+      <h1>Tayangkan Paket Jasa Pernikahan Anda</h1>
+      <p>Paket yang Anda unggah otomatis masuk ke basis data <strong>TemuVendor</strong>, diklaster oleh <strong>K-Means</strong>, dan langsung direkomendasikan ke calon pengantin yang sesuai anggaran.</p>
+    </section>
+
+    <div id="vendorSuccess" class="success-banner hidden"></div>
+    <div id="vendorError" class="alert-box hidden" style="margin-bottom:16px;"></div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Tambah Paket Vendor Baru</h2>
+        <form id="vendorListingForm" class="planner-form">
+          <div class="field">
+            <label for="vNama">Nama Brand Vendor</label>
+            <input type="text" id="vNama" placeholder="Contoh: Feliz Decor Tasikmalaya" required>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="vKategori">Kategori</label>
+              <select id="vKategori">
+                <option value="Katering">Katering</option>
+                <option value="Dekorasi">Dekorasi</option>
+                <option value="MUA & Busana">MUA &amp; Busana</option>
+                <option value="Dokumentasi">Dokumentasi</option>
+                <option value="Gedung">Gedung</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vKota">Kota Layanan</label>
+              <select id="vKota">
+                <option value="Tasikmalaya">Tasikmalaya</option>
+                <option value="Bandung">Bandung</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="vGaya">Gaya Pernikahan</label>
+              <select id="vGaya">
+                <option value="Adat Sunda Modern">Adat Sunda Modern</option>
+                <option value="Intimate Garden">Intimate Garden</option>
+                <option value="Nasional">Nasional</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vKapasitas">Kapasitas Maks. Tamu</label>
+              <input type="number" id="vKapasitas" value="400" min="50" max="2000" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="vHarga">Harga Paket (Rp)</label>
+            <input type="number" id="vHarga" value="8500000" min="1000000" step="100000" required>
+          </div>
+          <div class="field">
+            <label for="vSpek">Spesifikasi Paket</label>
+            <input type="text" id="vSpek" placeholder="Contoh: Pelaminan 6m + bunga segar + lighting akad" required>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="vWa">Nomor WhatsApp (628xxx)</label>
+              <input type="text" id="vWa" placeholder="62812xxxxxxxx" required>
+            </div>
+            <div class="field">
+              <label for="vIg">Instagram Brand</label>
+              <input type="text" id="vIg" placeholder="@namabrand" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Tayangkan Paket Pernikahan →</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Daftar Paket yang Anda Jual</h2>
+        <ul id="myListings" class="vendor-mini-list">
+          <li><small>Memuat paket Anda...</small></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>TemuVendor</strong> — Tim ROOT OR ROTI • KOPMA EXPO 2026
+    </div>
+  </footer>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/subscription.js"></script>
+  <script src="assets/js/vendor_dashboard.js"></script>
+</body>
+</html>

@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const paguPreview = document.getElementById("paguPreview");
   const form = document.getElementById("plannerForm");
   const submitBtn = document.getElementById("submitBtn");
+  const manualModeBtn = document.getElementById("manualModeBtn");
   const apiError = document.getElementById("apiError");
 
   const updatePagu = () => {
@@ -17,44 +18,53 @@ document.addEventListener("DOMContentLoaded", async () => {
   paguInput.addEventListener("input", updatePagu);
   updatePagu();
 
-  // Sinkronisasi daftar kota & gaya dari Backend REST API
   try {
     const cfg = await apiGet("/config");
     if (cfg.kota_list && cfg.kota_list.length) {
-      const kotaSel = document.getElementById("kota");
-      kotaSel.innerHTML = cfg.kota_list
+      document.getElementById("kota").innerHTML = cfg.kota_list
         .map((k) => `<option value="${k}" ${k === "Tasikmalaya" ? "selected" : ""}>${k}</option>`)
         .join("");
     }
     if (cfg.gaya_list && cfg.gaya_list.length) {
-      const gayaSel = document.getElementById("gaya_pernikahan");
-      gayaSel.innerHTML = cfg.gaya_list.map((g) => `<option value="${g}">${g}</option>`).join("");
+      document.getElementById("gaya_pernikahan").innerHTML = cfg.gaya_list
+        .map((g) => `<option value="${g}">${g}</option>`)
+        .join("");
     }
   } catch (err) {
     apiError.classList.remove("hidden");
     apiError.innerHTML = `<h3>Backend API Belum Aktif</h3><p>Pastikan server backend sudah dijalankan di terminal (<code>python app.py</code> pada folder <code>backend/</code> di port 5000).</p>`;
   }
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    apiError.classList.add("hidden");
-
+  function collectPayload() {
     const checkedKat = Array.from(document.querySelectorAll('input[name="kategori"]:checked')).map(
       (el) => el.value
     );
-    if (checkedKat.length === 0) {
-      apiError.classList.remove("hidden");
-      apiError.innerHTML = "<p>Pilih minimal 1 kategori vendor pernikahan terlebih dahulu.</p>";
-      return;
-    }
-
-    const payload = {
+    return {
       kota: document.getElementById("kota").value,
       jumlah_tamu: parseInt(tamuSlider.value, 10),
       pagu_anggaran: parseInt(paguInput.value, 10),
       gaya_pernikahan: document.getElementById("gaya_pernikahan").value,
       kategori: checkedKat,
     };
+  }
+
+  if (manualModeBtn) {
+    manualModeBtn.addEventListener("click", () => {
+      sessionStorage.setItem("temuvendor_payload", JSON.stringify(collectPayload()));
+      window.location.href = "manual.html";
+    });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    apiError.classList.add("hidden");
+
+    const payload = collectPayload();
+    if (payload.kategori.length === 0) {
+      apiError.classList.remove("hidden");
+      apiError.innerHTML = "<p>Pilih minimal 1 kategori vendor pernikahan terlebih dahulu.</p>";
+      return;
+    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Meracik 3 Paket AI...";

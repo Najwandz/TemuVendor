@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Daftar — TemuVendor</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">TV</span>
+        <div>
+          <div class="brand-title">TemuVendor</div>
+          <div class="brand-sub">Satu Anggaran, Tiga Pilihan Paket Terbaik</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Simulasi Paket</a>
+        <a href="manual.html">Pilih Manual</a>
+        <a href="mitra.html">Katalog UMKM &amp; Klaster</a>
+        <span class="free-pill">Login / Daftar</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap" style="max-width:560px;">
+    <section class="hero-card compact">
+      <div class="subtema-badge">AKSES CUSTOMER (TRIAL 1 HARI) &amp; PORTAL VENDOR</div>
+      <h1>Masuk ke TemuVendor</h1>
+      <p>Customer baru otomatis mendapat <strong>Trial 1 Hari</strong>. Mitra Vendor dapat langsung menayangkan paket pernikahan Anda.</p>
+    </section>
+
+    <div id="authAlert" class="alert-box hidden" style="margin-bottom:16px;"></div>
+
+    <section class="card">
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active">Login</button>
+        <button type="button" id="tabRegister" class="auth-tab">Daftar Akun Baru</button>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <form id="loginForm" class="planner-form">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="text" id="loginEmail" placeholder="customer@temuvendor.id" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="******" required>
+        </div>
+        <button type="submit" class="btn-primary">Masuk Sekarang →</button>
+        <p class="form-note">
+          Akun Demo Siap Pakai:<br>
+          Customer (Trial 1 Hari): <code>customer@temuvendor.id</code> / <code>123456</code><br>
+          Vendor (Penjual Jasa): <code>vendor@temuvendor.id</code> / <code>123456</code>
+        </p>
+      </form>
+
+      <!-- FORM REGISTER -->
+      <form id="registerForm" class="planner-form hidden">
+        <div class="field">
+          <label for="regRole">Daftar Sebagai</label>
+          <select id="regRole">
+            <option value="customer">Customer (Calon Pengantin — Gratis Trial 1 Hari)</option>
+            <option value="vendor">Vendor Pernikahan (Ingin Menjual Paket/Jasa)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="regNama">Nama Lengkap / Nama Brand Vendor</label>
+          <input type="text" id="regNama" placeholder="Contoh: Raka &amp; Dinda / Feliz Decor" required>
+        </div>
+        <div class="field">
+          <label for="regEmail">Email Aktif</label>
+          <input type="text" id="regEmail" placeholder="email@contoh.com" required>
+        </div>
+        <div class="field">
+          <label for="regPassword">Password (min. 4 karakter)</label>
+          <input type="password" id="regPassword" placeholder="Buat password" required>
+        </div>
+        <button type="submit" class="btn-primary">Daftar &amp; Mulai Sekarang →</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>TemuVendor</strong> — Tim ROOT OR ROTI • KOPMA EXPO 2026
+    </div>
+  </footer>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/subscription.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

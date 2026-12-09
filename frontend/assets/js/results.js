@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
+  initDummySubscriptionGate("3 Rekomendasi Paket AI & Kontak Vendor");
+
   const rawHasil = sessionStorage.getItem("temuvendor_hasil");
   const summarySub = document.getElementById("summarySub");
   const alertBox = document.getElementById("alertContainer");
@@ -47,6 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <span class="v-kat">${v.kategori}</span>
                 <strong>${v.nama_vendor}</strong>
                 <small>${v.spesifikasi} • Klaster: ${v.klaster_harga}</small>
+                ${renderVendorContacts(v)}
               </div>
               <span class="v-harga">${formatRupiah(v.harga)}</span>
             </li>`
@@ -65,14 +68,16 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".choose-pkg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const idx = parseInt(btn.getAttribute("data-idx"), 10);
-      const selected = {
-        paket: hasil.paket[idx],
-        kota: hasil.kota,
-        jumlah_tamu: hasil.jumlah_tamu,
-        gaya_pernikahan: hasil.gaya_pernikahan,
-        pagu_anggaran: hasil.pagu_anggaran,
-      };
-      sessionStorage.setItem("temuvendor_selected_paket", JSON.stringify(selected));
+      sessionStorage.setItem(
+        "temuvendor_selected_paket",
+        JSON.stringify({
+          paket: hasil.paket[idx],
+          kota: hasil.kota,
+          jumlah_tamu: hasil.jumlah_tamu,
+          gaya_pernikahan: hasil.gaya_pernikahan,
+          pagu_anggaran: hasil.pagu_anggaran,
+        })
+      );
       window.location.href = "checkout.html";
     });
   });

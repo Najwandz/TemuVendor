@@ -11,8 +11,18 @@ from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DB_PATH = os.path.join(BASE_DIR, "database", "temuvendor.db")
-PROCESSED_CSV = os.path.join(BASE_DIR, "data", "processed", "vendors_clean.csv")
+
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+DB_PATH = (
+    "/tmp/temuvendor.db"
+    if IS_VERCEL
+    else os.path.join(BASE_DIR, "database", "temuvendor.db")
+)
+PROCESSED_CSV = (
+    "/tmp/vendors_clean.csv"
+    if IS_VERCEL
+    else os.path.join(BASE_DIR, "data", "processed", "vendors_clean.csv")
+)
 
 CLUSTER_LABELS = ["Hemat", "Seimbang", "Optimal"]
 
@@ -26,11 +36,9 @@ def run_vendor_clustering(db_path: str = DB_PATH) -> pd.DataFrame:
         conn.close()
         return df
 
-    # Jalankan K-Means untuk tiap kombinasi kota & kategori
     for (kota, kategori), group in df.groupby(["kota", "kategori"]):
         idx = group.index
         if len(group) < 3:
-            # Jika data di kelompok < 3, urutkan langsung berdasarkan harga
             order = group["harga"].argsort()
             for rank_pos, row_i in enumerate(idx[order]):
                 df.loc[row_i, "klaster_harga"] = CLUSTER_LABELS[min(rank_pos, 2)]
@@ -43,7 +51,6 @@ def run_vendor_clustering(db_path: str = DB_PATH) -> pd.DataFrame:
         kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
         raw_labels = kmeans.fit_predict(x_scaled)
 
-        # Urutkan label klaster berdasarkan rata-rata harga (terendah -> Hemat, tertinggi -> Optimal)
         temp = group.copy()
         temp["raw_cluster"] = raw_labels
         cluster_price_order = (
@@ -55,7 +62,6 @@ def run_vendor_clustering(db_path: str = DB_PATH) -> pd.DataFrame:
         mapping = {cid: CLUSTER_LABELS[rank] for rank, cid in enumerate(cluster_price_order)}
         df.loc[idx, "klaster_harga"] = [mapping[c] for c in raw_labels]
 
-    # Simpan hasil klaster kembali ke SQLite & CSV
     cur = conn.cursor()
     for _, row in df.iterrows():
         cur.execute(
@@ -65,6 +71,7 @@ def run_vendor_clustering(db_path: str = DB_PATH) -> pd.DataFrame:
     conn.commit()
     conn.close()
 
+    os.makedirs(os.path.dirname(PROCESSED_CSV), exist_ok=True)
     df.to_csv(PROCESSED_CSV, index=False, encoding="utf-8")
     return df
 

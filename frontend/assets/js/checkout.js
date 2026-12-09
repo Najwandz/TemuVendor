@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", async () => {
+  initDummySubscriptionGate("Rincian Paket & Kontak Vendor");
+
   const rawSel = sessionStorage.getItem("temuvendor_selected_paket");
   const errorBanner = document.getElementById("errorBanner");
   const successBanner = document.getElementById("successBanner");
@@ -7,7 +9,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!rawSel) {
     checkoutContent.classList.add("hidden");
     errorBanner.classList.remove("hidden");
-    errorBanner.innerHTML = `<h3>Paket Belum Dipilih</h3><p>Silakan pilih salah satu dari 3 paket rekomendasi AI terlebih dahulu.</p><a href="index.html" class="btn-secondary" style="margin-top:12px;">Kembali ke Simulasi</a>`;
+    errorBanner.innerHTML = `<h3>Paket Belum Dipilih</h3><p>Silakan pilih salah satu dari 3 paket rekomendasi AI atau racik paket manual terlebih dahulu.</p><a href="index.html" class="btn-secondary" style="margin-top:12px;">Kembali ke Simulasi</a>`;
     return;
   }
 
@@ -25,24 +27,31 @@ document.addEventListener("DOMContentLoaded", async () => {
           <span class="v-kat">${v.kategori} (${v.klaster_harga})</span>
           <strong>${v.nama_vendor}</strong>
           <small>${v.spesifikasi} • ★ ${v.rating} (${v.jumlah_ulasan} ulasan)</small>
+          ${renderVendorContacts(v)}
         </div>
         <span class="v-harga">${formatRupiah(v.harga)}</span>
       </li>`
     )
     .join("");
 
-  // Ambil perhitungan rincian Escrow langsung dari Backend API
   try {
     const rincian = await apiPost("/escrow/preview", {
       total_harga_paket: paket.total_harga,
       pagu_anggaran: pagu_anggaran,
     });
 
-    document.getElementById("guardPill").textContent =
-      `✓ Sesuai Pagu ${formatRupiah(pagu_anggaran)} — Sisa Anggaran ${formatRupiah(rincian.sisa_anggaran)}`;
+    const guardEl = document.getElementById("guardPill");
+    if (paket.total_harga <= pagu_anggaran) {
+      guardEl.className = "guard-pill";
+      guardEl.textContent = `✓ Sesuai Pagu ${formatRupiah(pagu_anggaran)} — Sisa Anggaran ${formatRupiah(rincian.sisa_anggaran)}`;
+    } else {
+      guardEl.className = "over-budget-pill";
+      guardEl.textContent = `⚠ Total pilihan manual melebihi pagu sebesar ${formatRupiah(paket.total_harga - pagu_anggaran)}`;
+    }
 
+    const dummyPlan = sessionStorage.getItem("temuvendor_dummy_plan") || "Paket Langganan (Simulasi Dummy)";
     document.getElementById("escrowSummary").innerHTML = `
-      <div><span>Biaya Simulasi Calon Pengantin</span><strong class="save-text">Rp 0 (100% Gratis)</strong></div>
+      <div><span>Status Akses Lihat Paket</span><strong class="save-text">${dummyPlan}</strong></div>
       <div><span>Total Harga Paket Transparan</span><strong>${formatRupiah(rincian.total_harga_paket)}</strong></div>
       <div><span>DP Bertahap Escrow (20%)</span><strong>${formatRupiah(rincian.dp_escrow)}</strong></div>
       <div><span>Biaya Keamanan Escrow (1,5%)</span><strong>${formatRupiah(rincian.biaya_escrow)}</strong></div>
@@ -53,7 +62,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     errorBanner.innerHTML = `<p>Gagal memuat perhitungan Escrow dari backend: ${err.message}</p>`;
   }
 
-  // Kirim pesanan paket ke Backend REST API (POST /api/bookings)
   const bookingForm = document.getElementById("bookingForm");
   const bookBtn = document.getElementById("bookBtn");
 
