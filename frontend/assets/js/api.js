@@ -8,7 +8,7 @@ const IS_LOCAL =
 
 const API_BASE_URL = IS_LOCAL
   ? "http://127.0.0.1:5000/api"
-  : "https://temuvendor-backend.vercel.app/api"; // <-- Ganti dengan domain backend Vercel Anda
+  : "https://backend-mu-red-59.vercel.app/api"; // <-- Ganti dengan domain backend Vercel Anda
 
 function formatRupiah(angka) {
   const num = Number(angka) || 0;
