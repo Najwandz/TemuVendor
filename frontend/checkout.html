@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rincian &amp; Pesan Aman via Escrow — TemuVendor</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">TV</span>
+        <div>
+          <div class="brand-title">TemuVendor</div>
+          <div class="brand-sub">Satu Anggaran, Tiga Pilihan Paket Terbaik</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Simulasi Paket</a>
+        <a href="mitra.html">Katalog UMKM &amp; Klaster</a>
+        <span class="free-pill">Escrow Aktif</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="hero-card compact">
+      <div class="subtema-badge">03 // RINCIAN TRANSPARAN &amp; PEMESANAN ESCROW AMAN</div>
+      <h1 id="paketTitle">Rincian Paket Pernikahan</h1>
+      <p id="paketMeta">Memuat rincian vendor terverifikasi...</p>
+    </section>
+
+    <div id="successBanner" class="success-banner hidden"></div>
+    <div id="errorBanner" class="alert-box hidden" style="margin-bottom:18px;"></div>
+
+    <div id="checkoutContent" class="grid-2 checkout-grid">
+      <section class="card">
+        <h2>Rincian Vendor UMKM Terverifikasi</h2>
+        <div id="guardPill" class="guard-pill"></div>
+        <ul id="vendorBreakdown" class="vendor-mini-list"></ul>
+        <div id="escrowSummary" class="summary-table"></div>
+      </section>
+
+      <section class="card">
+        <h2>Konfirmasi Pemesanan Paket</h2>
+        <form id="bookingForm" class="planner-form">
+          <div class="field">
+            <label for="nama_pemesan">Nama Calon Pengantin / Pemesan</label>
+            <input type="text" id="nama_pemesan" placeholder="Contoh: Raka &amp; Dinda" required>
+          </div>
+          <div class="field">
+            <label for="kontak_wa">Nomor WhatsApp Aktif</label>
+            <input type="text" id="kontak_wa" placeholder="08xxxxxxxxxx" required>
+          </div>
+          <div class="field">
+            <label for="tanggal_pernikahan">Rencana Tanggal Pernikahan</label>
+            <input type="date" id="tanggal_pernikahan" value="2027-06-15" required>
+          </div>
+          <div class="field">
+            <label for="metode_pembayaran">Metode Pembayaran Escrow</label>
+            <select id="metode_pembayaran">
+              <option value="QRIS">QRIS (Otomatis &amp; Instan)</option>
+              <option value="Virtual Account BRI/BCA/Mandiri">Virtual Account Bank</option>
+            </select>
+          </div>
+          <button type="submit" id="bookBtn" class="btn-primary">Kunci Paket &amp; Bayar DP via Escrow</button>
+          <p class="form-note">Dana DP dicairkan bertahap ke vendor sesuai progres persiapan pernikahan. Tanpa biaya berlangganan.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>TemuVendor</strong> — Tim ROOT OR ROTI (Najwan Dzimar, Faruq Al Jihad Awalia Putra, Fazlee Khayru Aozora) • KOPMA EXPO 2026
+    </div>
+  </footer>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

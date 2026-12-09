@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TemuVendor — Perencana Anggaran Pernikahan AI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">TV</span>
+        <div>
+          <div class="brand-title">TemuVendor</div>
+          <div class="brand-sub">Satu Anggaran, Tiga Pilihan Paket Terbaik</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Simulasi Paket</a>
+        <a href="mitra.html">Katalog UMKM &amp; Klaster</a>
+        <span class="free-pill">100% Gratis Simulasi</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="hero-card">
+      <div class="subtema-badge">SUBTEMA: TEKNOLOGI &amp; DIGITALISASI • ANTI-BENGKAK BIAYA 30%–50%</div>
+      <h1>Rencanakan Pernikahan Pas dengan Anggaran</h1>
+      <p>Masukkan kota, jumlah tamu, dan pagu dana. Mesin <strong>Clustering &amp; Constraint Optimization</strong> kami otomatis meracik 3 kombinasi paket lintas vendor UMKM lokal dalam &lt;1 menit.</p>
+    </section>
+
+    <div id="apiError" class="alert-box hidden" style="margin-bottom:18px;"></div>
+
+    <section class="card form-card">
+      <h2>01 // Input Anggaran &amp; Preferensi Pernikahan</h2>
+      <form id="plannerForm" class="planner-form">
+        <div class="grid-2">
+          <div class="field">
+            <label for="kota">Kota Pelaksanaan</label>
+            <select id="kota" name="kota" required>
+              <option value="Tasikmalaya" selected>Tasikmalaya</option>
+              <option value="Bandung">Bandung</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gaya_pernikahan">Konsep / Gaya Pernikahan</label>
+            <select id="gaya_pernikahan" name="gaya_pernikahan" required>
+              <option value="Adat Sunda Modern">Adat Sunda Modern</option>
+              <option value="Intimate Garden">Intimate Garden</option>
+              <option value="Nasional">Nasional</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="jumlah_tamu">Estimasi Jumlah Tamu: <strong id="tamuLabel">300 Orang</strong></label>
+            <input type="range" id="jumlah_tamu" name="jumlah_tamu" min="100" max="800" step="50" value="300">
+            <div class="range-marks"><span>100</span><span>300</span><span>500</span><span>800 Tamu</span></div>
+          </div>
+
+          <div class="field">
+            <label for="pagu_anggaran">Total Batas Anggaran (Pagu Dana Maksimal)</label>
+            <input type="number" id="pagu_anggaran" name="pagu_anggaran" min="20000000" max="200000000" step="500000" value="45000000" required>
+            <small id="paguPreview" class="hint">Rp 45.000.000 — Dijamin tidak melampaui pagu</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Pilih Kategori Vendor Pernikahan</label>
+          <div id="kategoriContainer" class="chip-grid">
+            <label class="chip-checkbox"><input type="checkbox" name="kategori" value="Katering" checked><span>✓ Katering</span></label>
+            <label class="chip-checkbox"><input type="checkbox" name="kategori" value="Dekorasi" checked><span>✓ Dekorasi</span></label>
+            <label class="chip-checkbox"><input type="checkbox" name="kategori" value="MUA & Busana" checked><span>✓ MUA &amp; Busana</span></label>
+            <label class="chip-checkbox"><input type="checkbox" name="kategori" value="Dokumentasi" checked><span>✓ Dokumentasi</span></label>
+            <label class="chip-checkbox"><input type="checkbox" name="kategori" value="Gedung" checked><span>✓ Gedung</span></label>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary">Racik 3 Paket Pernikahan Otomatis (AI) →</button>
+        <p class="form-note">Data Engineering (ETL) • Data Mining (K-Means Clustering) • Machine Learning (Constraint Optimization)</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>TemuVendor</strong> — Tim ROOT OR ROTI (Najwan Dzimar, Faruq Al Jihad Awalia Putra, Fazlee Khayru Aozora) • KOPMA EXPO 2026 • Subtema Teknologi &amp; Digitalisasi
+    </div>
+  </footer>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/index.js"></script>
+</body>
+</html>

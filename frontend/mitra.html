@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog UMKM &amp; Klaster K-Means — TemuVendor</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">TV</span>
+        <div>
+          <div class="brand-title">TemuVendor</div>
+          <div class="brand-sub">Satu Anggaran, Tiga Pilihan Paket Terbaik</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Simulasi Paket</a>
+        <a href="mitra.html" class="active">Katalog UMKM &amp; Klaster</a>
+        <span class="free-pill">100% Gratis Simulasi</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="hero-card compact">
+      <div class="subtema-badge">HASIL DATA ENGINEERING (ETL) &amp; DATA MINING (K-MEANS CLUSTERING)</div>
+      <h1>Katalog Mitra Vendor Pernikahan UMKM</h1>
+      <p>Seluruh daftar harga mentah (PDF/brosur/chat) telah dinormalisasi oleh backend dan dikelompokkan ke klaster <strong>Hemat</strong>, <strong>Seimbang</strong>, dan <strong>Optimal</strong>. Mitra UMKM bergabung gratis tanpa biaya berlangganan.</p>
+    </section>
+
+    <section class="card">
+      <div class="filter-bar">
+        <div class="field">
+          <label for="filterKota">Filter Kota</label>
+          <select id="filterKota">
+            <option value="">Semua Kota</option>
+            <option value="Tasikmalaya">Tasikmalaya</option>
+            <option value="Bandung">Bandung</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterKategori">Filter Kategori</label>
+          <select id="filterKategori">
+            <option value="">Semua Kategori</option>
+            <option value="Katering">Katering</option>
+            <option value="Dekorasi">Dekorasi</option>
+            <option value="MUA & Busana">MUA &amp; Busana</option>
+            <option value="Dokumentasi">Dokumentasi</option>
+            <option value="Gedung">Gedung</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterKlaster">Filter Klaster K-Means</label>
+          <select id="filterKlaster">
+            <option value="">Semua Klaster</option>
+            <option value="Hemat">Hemat</option>
+            <option value="Seimbang">Seimbang</option>
+            <option value="Optimal">Optimal</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="mitraStatus" class="status-banner">Memuat data vendor dari Backend API...</div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Nama Vendor UMKM</th>
+              <th>Kategori</th>
+              <th>Kota</th>
+              <th>Gaya</th>
+              <th>Kapasitas</th>
+              <th>Tarif Normalisasi</th>
+              <th>Klaster K-Means</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody id="vendorTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>TemuVendor</strong> — Tim ROOT OR ROTI (Najwan Dzimar, Faruq Al Jihad Awalia Putra, Fazlee Khayru Aozora) • KOPMA EXPO 2026
+    </div>
+  </footer>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/mitra.js"></script>
+</body>
+</html>
